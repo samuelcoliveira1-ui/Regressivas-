@@ -1,0 +1,55 @@
+<!DOCTYPE html><html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Contagem Regressiva</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      color: white;
+      text-align: center;
+      background: url('lar.webp') no-repeat center center/cover;
+    }.container {
+  background: rgba(0, 0, 0, 0.5);
+  padding: 30px;
+  border-radius: 15px;
+}
+
+#countdown {
+  font-size: 3em;
+  margin-top: 10px;
+}
+
+  </style>
+</head>
+<body><div class="container">
+  <h1>Contagem Regressiva</h1>
+  <div id="countdown"></div>
+</div><audio autoplay loop>
+  <source src="Equipe E (Acústico)(MP3_160K).mp3" type="audio/mpeg">
+</audio><script>
+  const targetDate = new Date("2026-04-20T13:00:00").getTime();
+
+  const countdown = setInterval(() => {
+    const now = new Date().getTime();
+    const distance = targetDate - now;
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+    document.getElementById("countdown").innerHTML =
+      `${days}d ${hours}h ${minutes}m ${seconds}s`;
+
+    if (distance < 0) {
+      clearInterval(countdown);
+      document.getElementById("countdown").innerHTML = "Chegou o momento!";
+    }
+  }, 1000);
+</script></body>
+</html>
